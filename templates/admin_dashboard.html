@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="page-topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p class="page-subtitle">Monitor users, predictions, and system activity.</p>
+        </div>
+        <div class="topbar-actions">
+            <a href="{{ url_for('admin.manage_users') }}" class="primary-btn">Manage Users</a>
+            <a href="{{ url_for('auth.logout') }}" class="secondary-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p>{{ users_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Predictions</h3>
+            <p>{{ predictions_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Flight Predictions</h3>
+            <p>{{ flight_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Transport Predictions</h3>
+            <p>{{ transport_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Hospital Predictions</h3>
+            <p>{{ hospital_count }}</p>
+        </div>
+
+    </div>
+
+    <h2>Prediction Statistics</h2>
+
+    <div class="chart-card">
+        <canvas id="predictionChart"></canvas>
+    </div>
+
+    <h2>Recent Activity</h2>
+
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in recent_activity %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+const ctx = document.getElementById('predictionChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Flight', 'Transport', 'Hospital'],
+        datasets: [{
+            label: 'Predictions',
+            data: [
+                {{ flight_count }},
+                {{ transport_count }},
+                {{ hospital_count }}
+            ],
+            backgroundColor: [
+                '#4CAF50',
+                '#2196F3',
+                '#FF9800'
+            ],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

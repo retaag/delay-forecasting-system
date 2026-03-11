@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment Delay Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-page">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h1>Hospital Appointment Delay Prediction</h1>
+                <p>Enter appointment details below to estimate the expected delay.</p>
+            </div>
+
+            <form method="POST" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Hospital Name</label>
+                        <input type="text" name="hospital_name" placeholder="Enter hospital name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select name="department_name" required>
+                            <option value="">Select</option>
+                            <option value="General Medicine">General Medicine</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Dental">Dental</option>
+                            <option value="Orthopedic">Orthopedic</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="ENT">ENT</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Patients Count</label>
+                        <input type="number" name="patients_count" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Doctors Count</label>
+                        <input type="number" name="doctors_count" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Emergency Cases</label>
+                        <input type="number" name="emergency_cases" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Consultation Time (Minutes)</label>
+                        <input type="number" name="consultation_time" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Appointment Time</label>
+                        <select name="appointment_time" required>
+                            <option value="">Select</option>
+                            <option value="Morning">Morning</option>
+                            <option value="Afternoon">Afternoon</option>
+                            <option value="Evening">Evening</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Day Type</label>
+                        <select name="day_type" required>
+                            <option value="">Select</option>
+                            <option value="Weekday">Weekday</option>
+                            <option value="Weekend">Weekend</option>
+                            <option value="Holiday">Holiday</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('user.user_dashboard') }}" class="secondary-btn">Back to Dashboard</a>
+                    <button type="submit" class="primary-btn">Predict Delay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

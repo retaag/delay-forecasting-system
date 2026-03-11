@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <div class="page-topbar">
+        <div>
+            <h1>Prediction Details</h1>
+            <p class="page-subtitle">Detailed analysis of the selected prediction record.</p>
+        </div>
+        <a href="{{ url_for('user.prediction_history') }}" class="primary-btn">Back to History</a>
+    </div>
+
+    <div class="details-card">
+        <p><strong>Service:</strong> {{ prediction[0] }}</p>
+        <p><strong>Delay Status:</strong> {{ prediction[1] }}</p>
+        <p><strong>Estimated Delay:</strong> {{ prediction[2] }} Minutes</p>
+        <p><strong>Probability:</strong> {{ prediction[3] }}%</p>
+        <p><strong>Risk Level:</strong> {{ prediction[4] }}</p>
+        <p><strong>Total Score:</strong> {{ prediction[5] }}</p>
+        <p><strong>Recommendation:</strong> {{ prediction[6] }}</p>
+        <p><strong>Date:</strong> {{ prediction[7] }}</p>
+    </div>
+
+</div>
+
+</body>
+</html>

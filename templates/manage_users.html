@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <div class="page-topbar">
+        <div>
+            <h1>Manage Users</h1>
+            <p class="page-subtitle">View all registered users and manage their account status.</p>
+        </div>
+        <a href="{{ url_for('admin.admin_dashboard') }}" class="primary-btn">Back to Admin Dashboard</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="table-card">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if users %}
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user[0] }}</td>
+                        <td>{{ user[1] }}</td>
+                        <td>{{ user[2] }}</td>
+                        <td>{{ user[3] }}</td>
+                        <td>
+                            <span class="status-badge status-{{ user[4] }}">
+                                {{ user[4] }}
+                            </span>
+                        </td>
+                        <td>{{ user[5] }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin.update_user_status', user_id=user[0]) }}" class="status-form">
+                                <select name="status" class="status-select">
+                                    <option value="active" {% if user[4] == 'active' %}selected{% endif %}>Active</option>
+                                    <option value="inactive" {% if user[4] == 'inactive' %}selected{% endif %}>Inactive</option>
+                                    <option value="blocked" {% if user[4] == 'blocked' %}selected{% endif %}>Blocked</option>
+                                </select>
+                                <button type="submit" class="small-btn">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="empty-cell">No users found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

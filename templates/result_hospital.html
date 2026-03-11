@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="result-page">
+        <div class="result-wrapper">
+            <div class="result-header">
+                <h1>Hospital Appointment Prediction Result</h1>
+                <p>The system analyzed the appointment details and generated the following prediction.</p>
+            </div>
+
+            <div class="result-summary">
+                <div class="result-box">
+                    <h3>Delay Status</h3>
+                    <p>{{ result[2] }}</p>
+                </div>
+
+                <div class="result-box">
+                    <h3>Estimated Delay</h3>
+                    <p>{{ result[3] }} Minutes</p>
+                </div>
+
+                <div class="result-box">
+                    <h3>Probability</h3>
+                    <p>{{ result[4] }}%</p>
+                </div>
+
+                <div class="result-box">
+                    <h3>Risk Level</h3>
+                    <p>{{ result[5] }}</p>
+                </div>
+            </div>
+
+            <div class="details-card">
+                <h2>Appointment Details</h2>
+                <div class="details-grid">
+                    <div><strong>Hospital Name:</strong> {{ result[9] }}</div>
+                    <div><strong>Department:</strong> {{ result[10] }}</div>
+                    <div><strong>Patients Count:</strong> {{ result[11] }}</div>
+                    <div><strong>Doctors Count:</strong> {{ result[12] }}</div>
+                    <div><strong>Emergency Cases:</strong> {{ result[13] }}</div>
+                    <div><strong>Consultation Time:</strong> {{ result[14] }} Minutes</div>
+                    <div><strong>Appointment Time:</strong> {{ result[15] }}</div>
+                    <div><strong>Day Type:</strong> {{ result[16] }}</div>
+                    <div><strong>Total Score:</strong> {{ result[6] }}</div>
+                </div>
+            </div>
+
+            <div class="details-card">
+                <h2>System Recommendation</h2>
+                <p class="recommendation-text">{{ result[7] }}</p>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('prediction.hospital_prediction') }}" class="secondary-btn">New Hospital Prediction</a>
+                <a href="{{ url_for('user.user_dashboard') }}" class="primary-btn">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

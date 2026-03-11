@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Delay Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-page">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h1>Flight Delay Prediction</h1>
+                <p>Enter the flight details below to estimate the expected delay.</p>
+            </div>
+
+            <form method="POST" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Airport Name</label>
+                        <input type="text" name="airport_name" placeholder="e.g. King Khalid International Airport" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Airline Name</label>
+                        <input type="text" name="airline_name" placeholder="e.g. Saudia" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Weather Condition</label>
+                        <select name="weather_condition" required>
+                            <option value="">Select</option>
+                            <option value="Clear">Clear</option>
+                            <option value="Cloudy">Cloudy</option>
+                            <option value="Rainy">Rainy</option>
+                            <option value="Stormy">Stormy</option>
+                            <option value="Foggy">Foggy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Airport Traffic</label>
+                        <select name="airport_traffic" required>
+                            <option value="">Select</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aircraft Status</label>
+                        <select name="aircraft_status" required>
+                            <option value="">Select</option>
+                            <option value="Ready">Ready</option>
+                            <option value="Minor Issue">Minor Issue</option>
+                            <option value="Technical Issue">Technical Issue</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Flight Time</label>
+                        <select name="flight_time" required>
+                            <option value="">Select</option>
+                            <option value="Morning">Morning</option>
+                            <option value="Afternoon">Afternoon</option>
+                            <option value="Evening">Evening</option>
+                            <option value="Night">Night</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Travel Season</label>
+                        <select name="travel_season" required>
+                            <option value="">Select</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Holiday">Holiday</option>
+                            <option value="Peak">Peak</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('user.user_dashboard') }}" class="secondary-btn">Back to Dashboard</a>
+                    <button type="submit" class="primary-btn">Predict Delay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
